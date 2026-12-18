@@ -22,12 +22,12 @@ export default function FavoritesScreen({ navigation }: FavoritesProps) {
       }}
     >
       <Text style={styles.title}>
-        Cước yêu thích: {favorites.length}
+        Cửa hàng yêu thích: {favorites.length}
       </Text>
 
       {favorites.length === 0 && (
         <Text style={styles.empty}>
-          Chưa có loại cước yêu thích nào.
+          Chưa có cửa hàng yêu thích nào.
           Hãy bấm ♥ ở màn hình Khám phá nhé!
         </Text>
       )}

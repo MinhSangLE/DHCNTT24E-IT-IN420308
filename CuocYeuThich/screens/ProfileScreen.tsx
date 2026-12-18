@@ -1,12 +1,14 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useBookings } from '../context/BookingsContext';
 import { colors, radius, space } from '../theme';
 import { useFavorites } from '../context/FavoritesContext';
 
 export default function ProfileScreen() {
   const { ids } = useFavorites();
+  const { bookings } = useBookings();
 
   return (
-    <View style={styles.container}>
+    <ScrollView style={{ backgroundColor: colors.bg }} contentContainerStyle={styles.container}>
       <View style={styles.avatar}>
         <Text style={styles.avatarText}>🏸</Text>
       </View>
@@ -14,31 +16,39 @@ export default function ProfileScreen() {
       <Text style={styles.title}>Xin chào lông thủ!</Text>
       <Text style={styles.sub}>Badminton Player</Text>
 
-      <View style={styles.card}>
+      <View style={styles.profileCard}>
         <Text style={styles.label}>Vợt đang sử dụng</Text>
         <Text style={styles.value}>Yonex Astrox 100ZZ</Text>
       </View>
 
-      <View style={styles.card}>
+      <View style={styles.profileCard}>
         <Text style={styles.label}>Phong cách thi đấu</Text>
         <Text style={styles.value}>Tấn công tốc độ</Text>
       </View>
 
-      <View style={styles.card}>
-        <Text style={styles.label}>Cước yêu thích</Text>
-        <Text style={styles.value}>{ids.length} loại cước</Text>
+      <View style={styles.profileCard}>
+        <Text style={styles.label}>Cửa hàng yêu thích</Text>
+        <Text style={styles.value}>{ids.length} cửa hàng</Text>
       </View>
 
-      <Text style={styles.note}>
-        Lịch đan cước sẽ được bổ sung trong bài sau.
-      </Text>
-    </View>
+      <Text style={styles.bookingTitle}>Lịch đan cước</Text>
+      {bookings.length === 0 && <Text style={styles.empty}>Chưa có lịch đan cước nào.</Text>}
+      {bookings.map((b) => (
+        <View key={b.id} style={styles.card}>
+          <Text style={styles.name}>{b.cafe.name}</Text>
+          <Text style={styles.meta}>
+            {new Date(b.when).toLocaleString('vi-VN')} · {b.guests} vợt
+          </Text>
+          <Text style={styles.meta}>{b.name} · {b.phone}</Text>
+        </View>
+      ))}
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    flexGrow: 1,
     padding: space.lg,
     backgroundColor: colors.bg,
   },
@@ -72,7 +82,7 @@ const styles = StyleSheet.create({
     marginBottom: space.lg,
   },
 
-  card: {
+  profileCard: {
     padding: space.md,
     borderRadius: radius.card,
     backgroundColor: colors.brand,
@@ -91,9 +101,9 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
 
-  note: {
-    color: colors.mutedOnBg,
-    textAlign: 'center',
-    marginTop: space.md,
-  },
+  bookingTitle: { fontSize: 24, fontWeight: '700', color: colors.heading, marginTop: space.md, marginBottom: space.md },
+  empty: { color: colors.mutedOnBg },
+  card: { padding: space.md, borderRadius: radius.card, backgroundColor: colors.card, gap: 2, marginBottom: space.md },
+  name: { fontSize: 18, fontWeight: '600', color: colors.ink },
+  meta: { color: colors.mute },
 });

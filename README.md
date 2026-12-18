@@ -10,7 +10,7 @@
 
 | STT | Tên ứng dụng | Công nghệ |
 |---|---|---|
-| 01 | Cước yêu thích | React Native, Expo, TypeScript |
+| 01 | Cửa hàng cầu lông gần tôi | React Native, Expo, TypeScript |
 
 ## Hướng dẫn chạy ứng dụng
 

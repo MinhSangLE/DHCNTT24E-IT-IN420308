@@ -6,7 +6,7 @@ import type { RootStackParamList } from '../types';
 
 type DetailProps = NativeStackScreenProps<RootStackParamList, 'Detail'>;
 
-export default function DetailScreen({ route }: DetailProps) {
+export default function DetailScreen({ route, navigation }: DetailProps) {
   const { cafe } = route.params;
   const { isFavorite, toggle } = useFavorites();
   const liked = isFavorite(cafe.id);
@@ -22,14 +22,15 @@ export default function DetailScreen({ route }: DetailProps) {
 
       <Text style={styles.name}>{cafe.name}</Text>
       <Text style={styles.address}>{cafe.address}</Text>
-      <Text style={styles.meta}>★ {cafe.rating}</Text>
+      <Text style={styles.meta}>★ {cafe.rating} · {cafe.ratingCounts.reduce((sum, count) => sum + count, 0)} lượt đánh giá</Text>
 
       <Text style={styles.price}>{cafe.price}</Text>
+      <Text style={styles.address}>Dữ liệu cửa hàng minh họa</Text>
 
-      <Text style={styles.heading}>Thông tin sản phẩm</Text>
+      <Text style={styles.heading}>Thông tin cửa hàng</Text>
       <Text style={styles.desc}>{cafe.desc}</Text>
 
-      <Text style={styles.heading}>Đặc tính cước</Text>
+      <Text style={styles.heading}>Sản phẩm và dịch vụ</Text>
 
       <View style={styles.tags}>
         {cafe.tags.map((t) => (
@@ -39,11 +40,15 @@ export default function DetailScreen({ route }: DetailProps) {
         ))}
       </View>
 
+      <Pressable style={styles.btn} onPress={() => navigation.navigate('Booking', { cafe })}>
+        <Text style={styles.btnText}>Đặt lịch đan cước</Text>
+      </Pressable>
+
       <Pressable
-        style={[styles.btn, liked && styles.btnLiked]}
+        style={[styles.btn, styles.btnGhost, liked && styles.btnLiked]}
         onPress={() => toggle(cafe.id)}
       >
-        <Text style={styles.btnText}>
+        <Text style={[styles.btnText, !liked && styles.btnGhostText]}>
           {liked ? '♥ Bỏ yêu thích' : '♡ Thêm vào yêu thích'}
         </Text>
       </Pressable>
@@ -137,6 +142,9 @@ const styles = StyleSheet.create({
   btnLiked: {
     backgroundColor: colors.accent,
   },
+
+  btnGhost: { marginTop: space.sm, backgroundColor: '#e8f1ff' },
+  btnGhostText: { color: colors.brand },
 
   btnText: {
     color: '#fff',

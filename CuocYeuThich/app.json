@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "CuocYeuThich",
+    "name": "Cửa hàng cầu lông gần tôi",
     "slug": "CuocYeuThich",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -20,6 +20,9 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "@react-native-community/datetimepicker"
+    ]
   }
 }

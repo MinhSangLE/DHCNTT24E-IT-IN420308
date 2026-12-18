@@ -3,7 +3,9 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomeScreen from '../screens/HomeScreen';
 import DetailScreen from '../screens/DetailScreen';
+import BookingScreen from '../screens/BookingScreen';
 import FavoritesScreen from '../screens/FavoritesScreen';
+import MapScreen from '../screens/MapScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import type { RootStackParamList, TabParamList } from '../types';
 import { colors } from '../theme';
@@ -24,7 +26,7 @@ function ExploreStack() {
       <Stack.Screen
         name="Home"
         component={HomeScreen}
-        options={{ title: 'Loại cước yêu thích' }}
+        options={{ title: 'Cửa hàng cầu lông gần tôi' }}
       />
 
       <Stack.Screen
@@ -34,6 +36,7 @@ function ExploreStack() {
           title: route.params.cafe.name,
         })}
       />
+      <Stack.Screen name="Booking" component={BookingScreen} options={{ title: 'Đặt lịch đan cước' }} />
     </Stack.Navigator>
   );
 }
@@ -68,6 +71,12 @@ export default function AppNavigator() {
           headerShown: false,
           tabBarIcon: icon('⌂'),
         }}
+      />
+
+      <Tab.Screen
+        name="Map"
+        component={MapScreen}
+        options={{ title: 'Bản đồ', headerShown: false, tabBarIcon: icon('📍') }}
       />
 
       <Tab.Screen
